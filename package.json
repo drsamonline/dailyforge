@@ -1,0 +1,44 @@
+{
+  "name": "dailyforge",
+  "version": "0.1.0",
+  "description": "DailyForge - One tiny, science-backed action per day",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "node scripts/web.mjs dev --host 127.0.0.1 --port 5173",
+    "build": "node scripts/web.mjs build",
+    "preview": "node scripts/web.mjs preview --host 127.0.0.1 --port 4173",
+    "lint": "eslint . --ext .ts,.js,.cjs,.mjs",
+    "check": "svelte-check --workspace apps/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node scripts/web.mjs build && playwright test",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:spdx": "node scripts/check-spdx.mjs",
+    "tauri:build": "cd apps/desktop/src-tauri && cargo build",
+    "tauri:dev": "cd apps/desktop/src-tauri && cargo run"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "hash-wasm": "^4.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@dailyforge/content": "workspace:*",
+    "@dailyforge/core": "workspace:*",
+    "@dailyforge/crypto": "workspace:*",
+    "@dailyforge/storage": "workspace:*",
+    "@playwright/test": "^1.65.2",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^8.57.1",
+    "fake-indexeddb": "^6.2.2",
+    "prettier": "^3.2.5",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

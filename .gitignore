@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+build/
+dist/
+.svelte-kit/
+apps/web/build/
+apps/web/.svelte-kit/
+test-results/
+playwright-report/
+
+# rust / tauri
+target/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# local state
+*.dfbackup
+.env
+.env.*
+.DS_Store
+Thumbs.db

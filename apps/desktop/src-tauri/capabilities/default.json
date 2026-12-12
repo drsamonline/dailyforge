@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Deny-by-default. No HTTP, shell, process, updater or opener. dialog/fs/notification permissions return only with their plugins (see ADR-001).",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

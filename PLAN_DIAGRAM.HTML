@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyForge — Plan Diagram</title>
+<style>
+  :root{
+    --bg:#0e0f12; --panel:#151821; --panel2:#1c2030; --line:#2a3048;
+    --text:#e7e9ef; --muted:#9aa3b8;
+    --ember1:#ff6a00; --ember2:#ffb300; --ember3:#ffe082;
+    --steel:#4a6fa5; --ok:#7cffb2; --danger:#ff4d5e;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.55;font-size:15px}
+  a{color:var(--ember3);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+  header.hero{position:relative;overflow:hidden;border-radius:var(--r);
+    padding:36px 32px;margin-bottom:32px;
+    background:
+      radial-gradient(1200px 300px at 0% 0%, rgba(255,106,0,.18), transparent 60%),
+      radial-gradient(900px 240px at 100% 100%, rgba(255,179,0,.14), transparent 60%),
+      linear-gradient(180deg,#161a25,#0e0f12);
+    border:1px solid var(--line)}
+  header.hero h1{margin:0 0 8px;font-size:34px;letter-spacing:.4px}
+  header.hero h1 .spark{background:linear-gradient(90deg,var(--ember1),var(--ember2),var(--ember3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  header.hero p{margin:6px 0 0;color:var(--muted);max-width:820px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+  .badge.hot{border-color:rgba(255,106,0,.5);color:var(--ember3)}
+  .badge.ok{border-color:rgba(124,255,178,.4);color:var(--ok)}
+  .badge.danger{border-color:rgba(255,77,94,.5);color:var(--danger)}
+
+  h2{font-size:20px;margin:36px 0 12px;letter-spacing:.3px}
+  h2 .n{color:var(--ember2);font-variant-numeric:tabular-nums;margin-right:8px}
+  h3{font-size:15px;margin:0 0 8px;color:var(--ember3)}
+  p{margin:0 0 10px;color:var(--text)}
+  .muted{color:var(--muted)}
+
+  .grid{display:grid;gap:14px}
+  .g5{grid-template-columns:repeat(5,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:880px){.g5,.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.g5,.g4,.g3,.g2{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,#171a24,#12141c);
+    border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+    position:relative;overflow:hidden}
+  .card .ring{position:absolute;right:-40px;top:-40px;width:120px;height:120px;
+    border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.18),transparent 70%);
+    pointer-events:none}
+
+  .pillar{border-top:3px solid var(--ember1)}
+  .pillar.speed{border-top-color:#ff6a00}
+  .pillar.strength{border-top-color:#ff4d5e}
+  .pillar.activity{border-top-color:#7cffb2}
+  .pillar.health{border-top-color:#4a6fa5}
+  .pillar.cognitive{border-top-color:#ffb300}
+  .pillar h4{margin:0 0 4px;font-size:14px}
+  .pillar .ex{font-size:12px;color:var(--muted)}
+
+  /* Phase timeline */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    overflow:hidden}
+  .phase{padding:18px 16px;position:relative;border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .dot{width:12px;height:12px;border-radius:50%;background:var(--line);
+    margin-bottom:10px;box-shadow:0 0 0 3px rgba(255,255,255,.03)}
+  .phase.p0 .dot{background:#9aa3b8}
+  .phase.p1 .dot{background:var(--ember1)}
+  .phase.p2 .dot{background:var(--ember2)}
+  .phase.p3 .dot{background:var(--ember3)}
+  .phase.p4 .dot{background:var(--ok)}
+  .phase .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .phase .ttl{font-weight:600;margin:2px 0 6px}
+  .phase ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--text)}
+  .phase ul li{margin:2px 0}
+  @media(max-width:880px){.timeline{grid-template-columns:1fr 1fr}
+    .phase{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}}
+
+  /* Architecture stack */
+  .stack{display:grid;gap:10px}
+  .layer{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .layer .name{font-weight:600;color:var(--ember3);font-size:13px;letter-spacing:.05em;
+    text-transform:uppercase}
+  .layer .body{font-size:13.5px;color:var(--text)}
+  .layer .body span{display:inline-block;margin:2px 8px 2px 0;padding:2px 8px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;
+    font-size:12px;color:var(--muted)}
+  .layer.hot{border-color:rgba(255,106,0,.4)}
+  .layer.danger{border-color:rgba(255,77,94,.4)}
+  @media(max-width:680px){.layer{grid-template-columns:1fr}}
+
+  /* Data flow */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+  .flow .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px;text-align:center;font-size:13px}
+  .flow .box b{display:block;margin-bottom:4px;color:var(--ember3);font-size:13px}
+  .flow .arrow{color:var(--ember2);font-size:22px;text-align:center}
+  @media(max-width:680px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:rgba(255,255,255,.03);color:var(--muted);font-weight:600;
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:none}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;
+    vertical-align:middle}
+
+  /* Footer */
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* Print */
+  @media print{
+    body{background:#fff;color:#111}
+    .card,.layer,.timeline,.phase,.box{background:#fff;border-color:#ccc}
+    header.hero{background:#fff;border-color:#ccc}
+    h1,h2,h3,.phase .ttl{color:#111}
+    .muted,.badge{color:#555}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>DailyForge <span class="spark">— Plan</span></h1>
+    <p>One tiny, science-backed action per day across five pillars.
+       Offline-first. Server-zero. Visual, animated, accessible.
+       Source-available under PolyForm Noncommercial 1.0.0.</p>
+    <div class="badges">
+      <span class="badge hot">Offline-only</span>
+      <span class="badge hot">No accounts</span>
+      <span class="badge hot">No telemetry</span>
+      <span class="badge ok">PolyForm NC 1.0.0</span>
+      <span class="badge">Owner: DR SOHIL MOMIN</span>
+      <span class="badge">India</span>
+      <span class="badge danger">Not medical advice</span>
+    </div>
+  </header>
+
+  <!-- 1. Pillars -->
+  <h2><span class="n">01</span>Five Pillars</h2>
+  <div class="grid g5">
+    <div class="card pillar speed"><div class="ring"></div>
+      <h4>Speed</h4>
+      <div class="ex">Reaction, agility, hand-eye</div>
+    </div>
+    <div class="card pillar strength"><div class="ring"></div>
+      <h4>Strength</h4>
+      <div class="ex">Micro-dose resistance, grip, core</div>
+    </div>
+    <div class="card pillar activity"><div class="ring"></div>
+      <h4>Activity</h4>
+      <div class="ex">Walks, mobility, posture resets</div>
+    </div>
+    <div class="card pillar health"><div class="ring"></div>
+      <h4>Health</h4>
+      <div class="ex">Sleep, hydration, recovery</div>
+    </div>
+    <div class="card pillar cognitive"><div class="ring"></div>
+      <h4>Cognitive</h4>
+      <div class="ex">Memory, focus, dual n-back</div>
+    </div>
+  </div>
+
+  <!-- 2. Timeline -->
+  <h2><span class="n">02</span>Delivery Phases</h2>
+  <div class="timeline">
+    <div class="phase p0"><div class="dot"></div>
+      <div class="lbl">Week 1–2</div><div class="ttl">Phase 0 · Foundation</div>
+      <ul><li>Repo + license + CLA</li><li>Dexie schema</li><li>Deterministic engine</li><li>CI green</li></ul>
+    </div>
+    <div class="phase p1"><div class="dot"></div>
+      <div class="lbl">Week 3–6</div><div class="ttl">Phase 1 · MVP “Spark”</div>
+      <ul><li>Onboarding</li><li>Today screen</li><li>Dashboard v1</li><li>Export / import</li></ul>
+    </div>
+    <div class="phase p2"><div class="dot"></div>
+      <div class="lbl">Week 7–12</div><div class="ttl">Phase 2 · v1.0 “Forge”</div>
+      <ul><li>Adaptive engine</li><li>Ranks + skill tree</li><li>5 assessments</li><li>Sound + haptics</li></ul>
+    </div>
+    <div class="phase p3"><div class="dot"></div>
+      <div class="lbl">Week 13–20</div><div class="ttl">Phase 3 · v1.5 “Craft”</div>
+      <ul><li>Seated variants</li><li>Themes + i18n</li><li>Recap image</li><li>PDF export</li></ul>
+    </div>
+    <div class="phase p4"><div class="dot"></div>
+      <div class="lbl">Week 21+</div><div class="ttl">Phase 4 · v2.0 “Guild”</div>
+      <ul><li>LAN sync (opt-in)</li><li>Action packs</li><li>F-Droid build</li><li>Research mode</li></ul>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#9aa3b8"></i>Foundation</span>
+    <span><i style="background:#ff6a00"></i>MVP</span>
+    <span><i style="background:#ffb300"></i>v1.0</span>
+    <span><i style="background:#ffe082"></i>v1.5</span>
+    <span><i style="background:#7cffb2"></i>v2.0</span>
+  </div>
+
+  <!-- 3. Architecture -->
+  <h2><span class="n">03</span>Architecture</h2>
+  <div class="stack">
+    <div class="layer hot">
+      <div class="name">UI</div>
+      <div class="body">
+        <span>Svelte 5 (runes)</span><span>SvelteKit 2</span><span>adapter-static</span>
+        <span>SPA (ssr=false)</span><span>GSAP + Svelte transitions</span><span>uPlot</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="name">Domain</div>
+      <div class="body">
+        <span>packages/core</span><span>PRNG (mulberry32)</span>
+        <span>Action engine</span><span>Scoring</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="name">Storage</div>
+      <div class="body">
+        <span>Dexie 4</span><span>IndexedDB</span><span>Versioned schema</span>
+        <span>Replace-all import</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="name">Crypto</div>
+      <div class="body">
+        <span>Argon2id (hash-wasm)</span><span>AES-256-GCM (WebCrypto)</span>
+        <span>Zod envelope</span><span>50 MB cap</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="name">Shells</div>
+      <div class="body">
+        <span>Tauri 2 (desktop)</span><span>Capacitor (mobile)</span>
+        <span>PWA (browser)</span><span>Same web bundle</span>
+      </div>
+    </div>
+    <div class="layer danger">
+      <div class="name">Blocked</div>
+      <div class="body">
+        <span>No HTTP client</span><span>No shell exec</span><span>No process control</span>
+        <span>No updater by default</span><span>No opener</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Data flow -->
+  <h2><span class="n">04</span>Export / Import Flow (Offline)</h2>
+  <div class="flow">
+    <div class="box"><b>Dexie</b>Local data</div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Argon2id + AES-GCM</b>Encrypted file</div>
+    <div class="arrow">→</div>
+    <div class="box"><b>User saves</b>Passphrase known only to user</div>
+  </div>
+  <p class="muted" style="margin-top:10px;font-size:12.5px">
+    Import: 50 MB cap → Zod envelope → decrypt → GCM tag verified →
+    Zod payload → replace-all in one transaction → rollback on any error.
+  </p>
+
+  <!-- 5. Security layers -->
+  <h2><span class="n">05</span>Security Layers</h2>
+  <div class="grid g4">
+    <div class="card"><h3>CSP</h3><p class="muted"><code>connect-src 'none'</code> blocks all runtime network at the browser/webview level.</p></div>
+    <div class="card"><h3>Tauri capabilities</h3><p class="muted">Deny-by-default. No HTTP, no shell, no process, no updater, no opener.</p></div>
+    <div class="card"><h3>Encrypted exports</h3><p class="muted">Argon2id (64 MiB, t=3, p=4) + AES-256-GCM. Fresh salt + nonce per export.</p></div>
+    <div class="card"><h3>No secrets stored</h3><p class="muted">No API keys, no tokens, no accounts. Salt is local and included in every export.</p></div>
+  </div>
+
+  <!-- 6. Notifications matrix -->
+  <h2><span class="n">06</span>Notifications — Honest Matrix</h2>
+  <table>
+    <thead><tr><th>Platform</th><th>App open</th><th>App closed</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>PWA (browser)</td><td style="color:#7cffb2">Yes</td><td style="color:#ff4d5e">No</td><td>No push server. Documented in-app.</td></tr>
+      <tr><td>Tauri (desktop)</td><td style="color:#7cffb2">Yes</td><td style="color:#7cffb2">Yes</td><td>OS-level notifications.</td></tr>
+      <tr><td>Capacitor (Android)</td><td style="color:#7cffb2">Yes</td><td style="color:#7cffb2">Yes</td><td>Local notifications.</td></tr>
+      <tr><td>Capacitor (iOS)</td><td style="color:#7cffb2">Yes</td><td style="color:#7cffb2">Yes</td><td>Local notifications.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 7. Bundle budgets -->
+  <h2><span class="n">07</span>Budgets &amp; Acceptance</h2>
+  <div class="grid g3">
+    <div class="card"><h3>PWA bundle</h3><p class="muted">&lt; 30 MB gzipped</p></div>
+    <div class="card"><h3>JS first-load</h3><p class="muted">&lt; 350 KB gzipped</p></div>
+    <div class="card"><h3>LCP cold start</h3><p class="muted">&lt; 2 s on mid-range</p></div>
+    <div class="card"><h3>First action offline</h3><p class="muted">&lt; 90 s from first launch</p></div>
+    <div class="card"><h3>a11y violations</h3><p class="muted">0 on Today + Dashboard</p></div>
+    <div class="card"><h3>Runtime network</h3><p class="muted">0 requests (Playwright enforced)</p></div>
+  </div>
+
+  <!-- 8. Locked decisions -->
+  <h2><span class="n">08</span>Locked Decisions</h2>
+  <table>
+    <thead><tr><th>Decision</th><th>Choice</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Framework</td><td>Svelte 5 + SvelteKit 2</td><td>Bundle size, runes, animation</td></tr>
+      <tr><td>Storage</td><td>Dexie (IndexedDB)</td><td>No COOP/COEP trap (AUDIT F-01)</td></tr>
+      <tr><td>Animation</td><td>Svelte transitions + GSAP</td><td>No Lottie by default (AUDIT F-08)</td></tr>
+      <tr><td>Contributors</td><td>CLA (not DCO)</td><td>Dual-licensing (AUDIT F-04)</td></tr>
+      <tr><td>Desktop</td><td>Tauri 2</td><td>Deny-by-default capabilities</td></tr>
+      <tr><td>Mobile</td><td>Capacitor</td><td>Reuse web build, local notifications</td></tr>
+      <tr><td>PWA</td><td>Best-effort</td><td>Notification limits (AUDIT F-03)</td></tr>
+      <tr><td>Local DB encryption</td><td>Not encrypted at rest</td><td>OS full-disk encryption is the boundary (AUDIT F-13)</td></tr>
+      <tr><td>Updates</td><td>Disabled by default</td><td>Signed releases only if enabled</td></tr>
+      <tr><td>License</td><td>PolyForm NC 1.0.0</td><td>Free for people, commercial for orgs</td></tr>
+      <tr><td>Maintainer</td><td>Single person</td><td>Response times may vary</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 9. Contact -->
+  <h2><span class="n">09</span>Contact</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Owner</h3>
+      <p>DR SOHIL MOMIN<br>
+         India<br>
+         <a href="mailto:sohilmomin2000@gmail.com">sohilmomin2000@gmail.com</a><br>
+         <a href="https://drsamonline.github.io">https://drsamonline.github.io</a>
+      </p>
+    </div>
+    <div class="card">
+      <h3>Email subject tags</h3>
+      <p>
+        <code>[LICENSING]</code> commercial license<br>
+        <code>[TRADEMARK]</code> name / logo use<br>
+        <code>[SECURITY]</code> vulnerabilities<br>
+        <code>[BUG]</code> reproducible bugs<br>
+        <code>[CLA]</code> corporate contributor
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <div>DailyForge — Plan Diagram · v2 · 2026-12-04</div>
+    <div>Offline · No accounts · No telemetry · PolyForm NC 1.0.0</div>
+  </footer>
+
+</div>
+</body>
+</html>

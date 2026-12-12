@@ -1,0 +1,16 @@
+[package]
+name = "dailyforge"
+version = "0.1.0"
+edition = "2021"
+description = "DailyForge desktop shell"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+# This feature is used for production builds where `devUrl` is not available.
+custom-protocol = ["tauri/custom-protocol"]
