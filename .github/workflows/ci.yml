@@ -33,6 +33,9 @@ jobs:
       - name: Lint (ESLint)
         run: pnpm lint
 
+      - name: Sync SvelteKit types
+        run: pnpm --filter @dailyforge/web exec svelte-kit sync
+
       - name: Types (svelte-check)
         run: pnpm check
 
