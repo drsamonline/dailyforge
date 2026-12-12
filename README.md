@@ -1,5 +1,11 @@
 # DailyForge
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="dailyforge — DailyForge — one tiny, science-backed action per day. Offline-first PWA." width="100%">
+</p>
+<!-- visual:end -->
+
 **One tiny, science-backed action per day** to make you faster, stronger, more
 active, healthier, and cognitively sharper — tracked on a vivid, animated,
 **offline-only** dashboard.
