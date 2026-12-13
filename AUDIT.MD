@@ -236,11 +236,34 @@ the rule ("no nested triple-backtick fences").
 
 ---
 
+## Verification — 2026-12-13, the fleet-side four checked against the code
+
+The sentence below this section used to say every finding was "either fixed or
+explicitly deferred". That was a claim about the *document*, not about the
+repository, and nobody had checked the repository. Five of the six were already
+done; **one was not**, and it was the one whose own fix said "add it once the
+repository is published".
+
+| Finding | State | Evidence, read on 2026-12-13 |
+|---|---|---|
+| **F-12** PolyForm is not OSI-approved | **closed** | `FAQ.md:30` answers "Is DailyForge open source?" with "**No.** It is source-available under the PolyForm Noncommercial License 1.0.0", and `README.md:19` repeats it. A grep for "open source" across the docs finds only that question |
+| **F-13** local DB encryption | **closed** | `SECURITY.md:8` opens with the threat model: local data behind OS full-disk encryption, "the app does not additionally encrypt at rest" (`SECURITY.md:160`), exports are Argon2id + AES-256-GCM (`SECURITY.md:13`, `:164`), salt travels in every export (`:19`), and `:167` answers "why not encrypt the local DB" |
+| **F-15** CI didn't test offline | **closed** | `e2e/offline.spec.ts` drives first action → encrypted export → wipe → restore with `context.setOffline(true)` and fails on any request via `page.on('request')`; `.github/workflows/ci.yml:99` runs `pnpm test:e2e`, which includes it. **Not observed running** — `gh api` on `actions/runs` is 403 for the token a sandbox uses, so the workflow is verified as written, not as executed |
+| **F-17** legal entity vs individual | **closed** | `CLA.md:6` and `:22` name **DR SOHIL MOMIN** as Project Owner; `COMMERCIAL.md:8`, `:151` and `TRADEMARK.md:5`, `:53`, `:74` use the same name; governing law is the **Republic of India** in `CLA.md:122`, `COMMERCIAL.md:193` and `TRADEMARK.md:133` |
+| **F-18** pricing placeholder | **closed** | `COMMERCIAL.md:54` says "**Pricing: Contact for pricing.**" and no figure appears anywhere in the file |
+| **F-19** repo URL placeholder | **was open — fixed here** | The repository is public (`drsamonline/dailyforge`, `private: false`), so the condition its own fix set — "add it once the repository is published" — had been met, and the URL appeared in no public document. `README.md:20` and the Contact block at `:170` now carry it |
+
+**Why it went unnoticed:** F-19's fix was conditional on an event, and nothing
+watched for the event. A "deferred until X" item needs a test or a reminder, not
+a sentence, or it is forgotten the moment X happens.
+
 ## Summary
 
 Every finding above is either fixed in the current docs or explicitly
-deferred with a documented reason. If a future change reopens one of these
-issues, it requires an **ADR** and sign-off by the Project Owner.
+deferred with a documented reason — **and, for F-12, F-13, F-15, F-17, F-18 and
+F-19, checked against the code on 2026-12-13** (table above). If a future change
+reopens one of these issues, it requires an **ADR** and sign-off by the Project
+Owner.
 
 ---
 

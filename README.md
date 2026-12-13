@@ -17,6 +17,7 @@ active, healthier, and cognitively sharper — tracked on a vivid, animated,
 - Works from first launch in airplane mode.
 - Free for individuals, students, educators, researchers, and nonprofits.
 - Source-available under **PolyForm Noncommercial 1.0.0**.
+- The source: **[github.com/drsamonline/dailyforge](https://github.com/drsamonline/dailyforge)**
 
 ---
 
@@ -166,6 +167,7 @@ or cognitive program.
 ## Contact
 
 - **Email:** sohilmomin2000@gmail.com
+- **Source:** https://github.com/drsamonline/dailyforge
 - **Website:** https://drsamonline.github.io
 
 For security issues, use the email above with the subject line
