@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="dailyforge — DailyForge — one tiny, science-backed action per day. Offline-first PWA." width="100%">
+  <img src="assets/readme/card.svg" alt="dailyforge: DailyForge - one tiny, science-backed action per day. Offline-first PWA." width="100%">
 </p>
 <!-- visual:end -->
 
