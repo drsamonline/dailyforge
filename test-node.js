@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /* test-node.js — the entry point a checker looks for.
  *
  * The package is ESM (`"type": "module"`), so this file is ESM.
