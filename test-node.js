@@ -18,7 +18,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const bin = path.join(HERE, "node_modules", ".bin", process.platform === "win32" ? "vitest.cmd" : "vitest");
 const run = spawnSync(bin, ["run"], { cwd: HERE, encoding: "utf8", timeout: 300000 });
 /* vitest colours its summary, so the total arrives as `Tests  \u001b[1m\u001b[32m108 passed`. The escapes
- * are stripped before the count is read — otherwise a perfectly good run reports 0. */
+ * are stripped before the count is read — otherwise a perfectly good run reports 0.
+ * The ESC code point is the thing being matched, so no-control-regex is off for this one line. */
+// eslint-disable-next-line no-control-regex
 const out = (String(run.stdout || "") + String(run.stderr || "")).replace(/\u001b\[[0-9;]*m/g, "");
 const passed = /Tests\s+(\d+) passed/.exec(out);
 const failed = /Tests\s+.*?(\d+) failed/.exec(out);
