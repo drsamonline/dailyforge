@@ -145,3 +145,22 @@ jobs:
       - name: Cargo check
         working-directory: apps/desktop/src-tauri
         run: cargo check --locked
+
+  # The five checks, run where the code changes. A check run by a sweep is a check that runs once.
+  # Self-contained: its own checkout and pnpm, so it cannot disturb the test job above.
+  gate-kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install the workspace, which is what the suite needs
+        run: pnpm install --frozen-lockfile
+      - name: The five checks, pinned to gate-kit's canonical commit
+        run: |
+          git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
+          git -C /tmp/gate-kit checkout --quiet 67be0cae27e2a9bfcc18ffc3583103eb1673131e
+          node /tmp/gate-kit/gate-kit.js links meta claims docs assets

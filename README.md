@@ -172,3 +172,12 @@ or cognitive program.
 
 For security issues, use the email above with the subject line
 `[SECURITY] DailyForge`.
+
+## Tests
+
+`node test-node.js` runs the vitest suite and prints the total, which is the number this section states:
+
+```
+node test-node.js
+108 passed, 0 failed
+```
